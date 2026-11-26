@@ -1,0 +1,40 @@
+[workspace]
+members = ["."]
+resolver = "2"
+
+[package]
+name = "shopping_memo"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["rlib"]
+
+[[bin]]
+name = "whisker-config"
+path = "whisker.rs"
+required-features = ["whisker-config"]
+test = false
+bench = false
+
+[features]
+whisker-config = ["whisker-cng/generate"]
+
+[dependencies]
+whisker = "0.18"
+whisker-cng = { version = "0.18.1", default-features = false }
+whisker-router = "0.14.6"
+whisker-input = "0.14.7"
+whisker-local-store = "0.14.7"
+whisker-haptics = "0.14.7"
+ureq = "3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[patch.crates-io]
+whisker = { git = "https://github.com/mathrunet/whisker", rev = "397b4de6df951eadc1574d7a604eb9bb57024662" }
+whisker-cng = { git = "https://github.com/mathrunet/whisker", rev = "397b4de6df951eadc1574d7a604eb9bb57024662" }
+whisker-router = { git = "https://github.com/mathrunet/whisker", rev = "397b4de6df951eadc1574d7a604eb9bb57024662" }
+whisker-input = { git = "https://github.com/mathrunet/whisker", rev = "397b4de6df951eadc1574d7a604eb9bb57024662" }
+whisker-local-store = { git = "https://github.com/mathrunet/whisker", rev = "397b4de6df951eadc1574d7a604eb9bb57024662" }
+whisker-haptics = { git = "https://github.com/mathrunet/whisker", rev = "397b4de6df951eadc1574d7a604eb9bb57024662" }
