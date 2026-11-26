@@ -4,6 +4,37 @@
 
 ---
 
+## 第 9 章: 著者の実測表（11 列・完全版）
+
+2026-11-25、Mac（Apple Silicon、macOS 27.2、`rustc 1.94.1`）で計測した全 11 列の実測記録です。Whisker と CLI は `0.18.1`（`397b4de6df951eadc1574d7a604eb9bb57024662`）、Flutter は `3.47.8`（Dart `3.13.7`）で、Android は同一の RSA-2048 アップロード鍵で署名しました。書籍本文（第 9 章 9.2）では主要値中心の 5 列に要約し、詳細 11 列と脚注はこちらに収録しています。
+
+| ①対象ID | ②区分 | ③対象画面 | ④環境・実行先 | ⑤FW/SDK版・rev | ⑥構成・範囲・日 | ⑦観測・集計 | ⑧署名済み配布容量 | ⑨導入後容量 | ⑩T0→T1_initial | ⑪T0→T1_list |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `whisker-app` | 同機能 | 一覧 | Mac／Android arm64-v8a | Whisker | Release／全機能／上記日 | `stat -f "%z"` | APK 4,889,560 B／AAB 5,243,702 B | 未測定¹ | 未測定¹ | 未測定¹ |
+| `whisker-template` | 公式雛形 | カウンター | Mac／Android arm64-v8a | Whisker | Release／生成直後／上記日 | 同上 | APK 3,327,120 B／AAB 3,435,628 B | 未測定¹ | 未測定¹ | 該当なし² |
+| `whisker-app` | 同機能 | 一覧 | Mac／iOS | Whisker | Release／全機能／上記日 | 未測定³ | 未測定³ | 未測定¹ | 未測定¹ | 未測定¹ |
+| `whisker-template` | 公式雛形 | カウンター | Mac／iOS | Whisker | Release／生成直後／上記日 | 未測定³ | 未測定³ | 未測定¹ | 未測定¹ | 該当なし² |
+| `flutter-template` | 公式雛形 | カウンター | Mac／Android arm64-v8a（APK）・複数ABI（AAB） | Flutter | Release／生成直後／上記日 | `stat -f "%z"` | APK 15,503,082 B／AAB 44,303,913 B | 未測定¹ | 未測定¹ | 該当なし² |
+| `flutter-app`・`swift-app`・`kotlin-app` | 同機能 | 一覧 | 対象未作成 | — | — | — | 未測定⁴ | 未測定⁴ | 未測定⁴ | 未測定⁴ |
+| `swift-template`・`kotlin-template` | 公式雛形 | 測定時に記録 | iOS／Android | — | — | — | 未測定⁵ | 未測定⁵ | 未測定⁵ | 該当なし² |
+
+- ¹ 実機なし（iOS は登録済み実機なし）。
+- ² 雛形に一覧なし。
+- ³ チーム API キーなし。
+- ⁴ 同機能実装なし。
+- ⁵ 当該雛形の測定なし。
+- 配布物内の主要ライブラリ: Whisker 雛形の `libshopping_memo.so` が `1.43 MB`、Flutter 雛形の `libflutter.so` が `11.76 MB`、`libapp.so` が `3.21 MB`。
+
+### 比較・差分表（5 列）
+
+| 比較種別 | 対象 ID の組 | 指標 | 差／比較未成立 | 成立範囲 |
+|---|---|---|---|---|
+| 雛形 | `whisker-template` 対 `flutter-template` | Android Release APK | −12,175,962 B | 同一 ABI・鍵。AAB は ABI 数が異なる |
+| 機能上乗せ | `whisker-app` − `whisker-template` | Android Release APK／AAB | +1,562,440 B／+1,808,074 B | 同一 ABI・鍵。起動差は未測定 |
+| 同機能 | `whisker-app` 対 `flutter-app`・`swift-app`・`kotlin-app` | 同じ容量指標・復元起動 | 比較未成立 | 比較側未作成。起動と iOS IPA も未測定 |
+
+---
+
 ## 第 9 章: 読者の計測表（11 列）
 
 OS・成果物形式（iOS `ad-hoc` IPA / `app-store-connect` IPA、Android Release APK / AAB）ごとに行を複製して記録します。署名や実機が揃っていない欄は、著者表の値を写さず「未測定（理由）」と参照先を残します。Simulator の `.app` や未署名 APK は下の「参考計測表」へ分けます。
