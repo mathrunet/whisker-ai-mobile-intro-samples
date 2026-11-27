@@ -7,7 +7,7 @@ use whisker::runtime::view::Element;
 use whisker_haptics::{ImpactStyle, WhiskerHaptics};
 use whisker_input::Input;
 use whisker_local_store::WhiskerLocalStore;
-use whisker_router::render::{Router, use_navigator};
+use whisker_router::render::{Outlet, Router, use_navigator};
 use whisker_router::routes;
 
 pub const STORAGE_KEY: &str = "shopping_memo_items_v1";
@@ -447,7 +447,7 @@ fn app() -> Element {
     };
 
     render! {
-        Router(routes: tree)
+        Router(routes: tree) { Outlet {} }
     }
 }
 
