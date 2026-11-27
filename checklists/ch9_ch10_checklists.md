@@ -110,6 +110,19 @@ OS・成果物形式（iOS `ad-hoc` IPA / `app-store-connect` IPA、Android Rele
 
 ---
 
+## 第 10 章: 著者の配布用成果物・起動復元確認記録（候補 `2079284689`・2026-11-28）
+
+第 9 章 9.2 参考計測・9.3 通し確認と同じ候補ソース `shopping_memo/` コミット **`2079284689`**（完全ハッシュ `2079284689300b254d4cd0357d6c93b77e9ad851`、`Router(routes: tree) { Outlet {} }` 描画修正済み、`whisker 0.18.1` rev `397b4de6`・`rustc 1.94.1`・OpenJDK 17）での配布用ビルド・署名照合・起動復元確認の記録です。
+
+| OS・用途 | 候補・識別子・版 | 署名方式 | 実測保管先／想定出力先 | 検証結果（2026-11-28 実測） |
+|---|---|---|---|---|
+| iOS 実機確認用（IPA） | `2079284689` / `net.mathru.shoppingmemo` / `0.1.0 (1)` | `ad-hoc` | 想定: `target/whisker/ios-release/shopping_memo/ad-hoc/Shopping Memo-ad-hoc.ipa` | **未生成（exit 1）**: チーム API キー・登録済み iPhone UDID が執筆環境にないため `xcodebuild archive` 前で停止 |
+| iOS ストア提出用（IPA） | `2079284689` / `net.mathru.shoppingmemo` / `0.1.0 (1)` | `app-store-connect` | 想定: `target/whisker/ios-release/shopping_memo/app-store-connect/Shopping Memo-app-store-connect.ipa` | **未生成（exit 1）**: 同上 |
+| Android 実機確認用（APK） | `2079284689` / `net.mathru.shoppingmemo` / `0.1.0 (1)` | RSA-2048 / APK Signature Scheme v2 | 実測: `gen/android/app/build/outputs/apk/release/app-release.apk`（`4,876,376 B`、SHA-256 `8ed1242a7018c099ec0f6eb67ffd67bebfe94e4c95123319880f0fa8e15a9cc4`） | **合格（exit 0）**: `aapt2`・`apksigner` 照合済み。AVD（`Medium_Phone_API_36.1 / Android 16 API 36`）で初回導入・`pm clear`（0 件）→ 一覧表示 → `gyunyu` 追加（残り 1 件）→ チェック（`[✓] gyunyu`・残り 0 件）→ `am force-stop`（`pidof` 空）→ ホーム画面ドックの `Shopping Memo` アイコンから再起動し `[✓] gyunyu`・残り 0 件の復元を確認（実機接続・実機振動は未確認で保留） |
+| Android ストア提出用（AAB） | `2079284689` / `net.mathru.shoppingmemo` / `0.1.0 (1)` | SHA256withRSA / 2048 bit | 実測: `gen/android/app/build/outputs/bundle/release/app-release.aab`（`5,228,480 B`、SHA-256 `8a6cdf248411ae3300d71caf5bd2623cd19b6cde025e7e7f8969542551d214cb`） | **合格（exit 0）**: `bundletool dump manifest`（`package="net.mathru.shoppingmemo"`, `versionName="0.1.0"`, `versionCode="1"`）および `jarsigner -verify`（`CN=net.mathru.shoppingmemo upload key, O=whisker`）を確認 |
+
+---
+
 ## 第 10 章: 提出直前チェックリスト（実習完了の到達点）
 
 ### 1. 設定・識別子・版（`whisker.rs` / `store.rs`）
