@@ -13,7 +13,7 @@
 | 第 7 章 固定サンプル JSON | [`breakfast.json`](./breakfast.json) | 定番の朝食セット（`title`・`items` 3 件） |
 | 章別プロンプト集（第 1〜10 章） | [`prompts/chapter_prompts.md`](./prompts/chapter_prompts.md) | 本文の AI エージェント指示例を章順に収録 |
 | 第 9〜10 章 確認表・提出直前チェックリスト | [`checklists/ch9_ch10_checklists.md`](./checklists/ch9_ch10_checklists.md) | 11 列計測表、参考計測表、5 列確認工数表、提出直前チェックリスト |
-| 更新通知・次巻のご案内（通知登録入口） | [`#更新通知次巻のご案内`](#更新通知次巻のご案内) | メーリングリスト（`samurai mail` 基盤）・公開ページ・記事配信先 |
+| 更新通知・次巻のご案内 | [更新通知・次巻のご案内](#更新通知次巻のご案内) | 本書専用のメール通知の登録手順と関連技術記事 |
 
 ## 検証版・環境
 
@@ -51,11 +51,13 @@ cargo test
 
 ## 更新通知・次巻のご案内
 
-Pre-alpha である Whisker の仕様変更アップデート、新バージョンでの再実測レポート、および「mathru の AI 時代の開発手法シリーズ」の次巻（Rust / Flutter / Masamune 等）のお知らせは、以下の窓口から受け取れます。
+『AIエージェントで作る Whisker モバイルアプリ入門』の Kindle 版・Zenn 版をお読みの方へ、Whisker の仕様変更や回避策、新しいバージョンでの再実測結果、シリーズ次巻の案内をメールでお届けします。
 
-- **メーリングリスト（`samurai mail` 基盤・フォーム ID: `whisker_ai_mobile_intro`）**:
-  - 書籍案内・メーリングリスト入口: [mathru.net メーリングリスト対応書籍一覧](https://mathru.net/ja/tag/MailingList/) ／ [mathru.net 書籍一覧](https://mathru.net/ja/books/)
-  - 配信内容: Whisker の仕様変更・回避策アップデート、再実測レポート、シリーズ続刊の公開通知（配信解除は各メール末尾のリンクから随時可能）
+1. [本書の更新通知に登録する](https://api.mathru.net/form/ja/whisker-ai-mobile-intro) を開き、メールアドレスを入力して「確認メールを送る」を押します。
+2. 届いた確認メールのリンクを開くと、登録が完了します。
+
+登録は任意です。補完資料は引き続きそのまま閲覧でき、配信はメールのリンクからいつでも停止できます。
+
 - **随時公開の関連技術記事・フォロー窓口**:
   - [Zenn（@mathru）](https://zenn.dev/mathru) ／ [Qiita（@mathru）](https://qiita.com/mathru) ／ [note（mathru）](https://note.com/mathru) ／ [X（@mathru）](https://x.com/mathru)
   - [Amazon 著者ページ（広瀬マサル）](https://www.amazon.co.jp/~/e/B0GYDTDP7D)
